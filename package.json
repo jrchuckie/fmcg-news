@@ -1,0 +1,12 @@
+{
+  "name": "fmcg-news",
+  "version": "1.0.0",
+  "description": "Daily FMCG industry news aggregator",
+  "main": "scrape.js",
+  "scripts": {
+    "scrape": "node scrape.js"
+  },
+  "dependencies": {
+    "rss-parser": "^3.13.0"
+  }
+}

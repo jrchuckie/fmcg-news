@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FMCG Daily | 快消行业资讯</title>
+  <meta name="description" content="每日快消行业最新资讯，涵盖食品、饮料、零售、消费趋势">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📰</text></svg>">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon">📰</span>
+          <span class="logo-text">FMCG Daily</span>
+        </div>
+        <div class="last-updated">
+          <span class="update-label">最后更新</span>
+          <span id="lastUpdated" class="update-time">加载中...</span>
+        </div>
+      </div>
+      <p class="tagline">快消行业每日资讯精选</p>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <div id="newsGrid" class="news-grid">
+        <div class="loading">
+          <div class="loading-spinner"></div>
+          <p>正在加载资讯...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>由 AI 自动抓取更新 · 数据来源均来自公开 RSS 源</p>
+      <p class="footer-links">
+        <a href="https://github.com/jrchuckie/fmcg-news" target="_blank">GitHub</a>
+        ·
+        <span>每日自动更新</span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
