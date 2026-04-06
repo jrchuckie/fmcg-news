@@ -17,34 +17,33 @@ const parser = new Parser({
 // RSS Feed sources - FMCG & Food Industry
 const FEEDS = [
   {
-    name: 'FoodNavigator',
-    url: 'https://www.foodnavigator.com/rss',
+    name: 'Just Food',
+    url: 'https://www.just-food.com/feed/',
     category: '食品'
+  }
+];
+
+// Fallback feeds - broader business/consumer news
+const FALLBACK_FEEDS = [
+  {
+    name: 'BBC Business',
+    url: 'https://feeds.bbci.co.uk/news/business/rss.xml',
+    category: '财经'
   },
   {
-    name: 'Grocery Dive',
-    url: 'https://www.grocerydive.com/feeds/all/',
-    category: '零售'
+    name: 'Reuters Business',
+    url: 'https://feeds.reuters.com/reuters/businessNews',
+    category: '财经'
   },
   {
-    name: 'Food Processing',
-    url: 'https://www.foodprocessing.com/rss/',
-    category: '食品加工'
+    name: 'FT Business',
+    url: 'https://www.ft.com/business?format=rss',
+    category: '财经'
   },
   {
-    name: 'Supermarket News',
-    url: 'https://www.supermarketnews.com/rss/news',
-    category: '零售'
-  },
-  {
-    name: 'Winsight Grocery',
-    url: 'https://www.winsightgrocerybusiness.com/rss.xml',
-    category: '零售'
-  },
-  {
-    name: 'Food Business News',
-    url: 'https://www.foodbusinessnews.net/rss/news',
-    category: '食品'
+    name: 'CNBC Business',
+    url: 'https://www.cnbc.com/id/100003114/device/rss/rss.html',
+    category: '财经'
   }
 ];
 
@@ -95,12 +94,21 @@ async function scrape() {
   const allArticles = [];
   
   // Fetch all feeds in parallel
-  const results = await Promise.all(FETCHES.map(feed => fetchFeed(feed)));
+  const results = await Promise.all(FEEDS.map(feed => fetchFeed(feed)));
   
   // Flatten and sort by date
   results.forEach(articles => {
     allArticles.push(...articles);
   });
+  
+  // If no articles, try fallback feeds
+  if (allArticles.length === 0) {
+    console.log('\nMain feeds returned no articles, trying fallbacks...');
+    const fallbackResults = await Promise.all(FALLBACK_FEEDS.map(feed => fetchFeed(feed)));
+    fallbackResults.forEach(articles => {
+      allArticles.push(...articles);
+    });
+  }
   
   // Sort by published date (newest first)
   allArticles.sort((a, b) => {
